@@ -8,7 +8,6 @@ function setSession(user) {
   }));
 }
 
-
 function getSession() {
   try {
     const session = JSON.parse(sessionStorage.getItem(SESSION_KEY));
@@ -23,9 +22,7 @@ function getSession() {
       username: session.username,
       role: session.role
     };
-  } catch {
-    return null;
-  }
+  } catch (error) {return null;}
 }
 
 function clearSession() {
@@ -48,7 +45,6 @@ function guardPage(role) {
   if (main) main.hidden = false;
   return session;
 }
-
 
 function requireLogin() {
   return guardPage(null);
@@ -86,3 +82,4 @@ if (document.readyState === 'loading' || document.readyState === 'interactive') 
 } else {
   guardPageFromMarkup();
 }
+
