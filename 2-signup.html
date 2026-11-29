@@ -14,21 +14,12 @@
     <script src="assets/js/signup.js" defer></script>
 </head>
 <body>
-    <!-- <header>
-        <nav aria-label ="Main Navigation">
-            <ul>
-                <li>
-                    <a href="login.html">Login</a>
-                </li>
-            </ul>
-        </nav>
-    </header> -->
     <main data-redirect-if-logged-in>
         <section>
             <h1 id="signup-heading">Creat Your Account</h1>
             <p>Join our online library</p>
 
-            <form action="#" method="post">
+            <form id="signup-form" action="#" method="post">
                 <div>
                     <label for="username">Username</label>
                     <input
@@ -77,16 +68,18 @@
                         required>
                 </div>
                 <div>
-                    <label for="role">Account type</label>
-                    <select id="role" name="role" required>
-                        <option value="">Select an account type</option>
-                        <option value="user">User</option>
-                        <option value="admin">Administrator</option>
-                    </select>
+                    <input type="hidden" id="role" name="role" value="user">
                 </div>
 
                 <button type="submit">Creat Account</button>
             </form>
+
+            <p id="form-message"
+                class="message"
+                role="status"
+                aria-live="polite"
+                hidden>
+            </p>
 
         </section>
         <p>
