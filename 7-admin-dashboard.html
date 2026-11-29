@@ -15,7 +15,6 @@
     <script src="assets/js/admin-dashboard.js" defer></script>
 </head>
 <body>
-    <!-- Navbar  -->
     <header class="navbar"></header>
 
     <main data-required-role="admin" hidden>
@@ -33,7 +32,7 @@
                     <a href="8-add-edit-book.html" class="btn btn-primary">add book</a>
                 </div>
 
-                <form class="dashboard-search" action="#" method="get">
+                <form class="dashboard-search" id="search-form" action="#" method="get">
                     <div class="search-field">
                         <label for="book-title">title</label>
                         <input type="search" id="book-title" name="title" placeholder="book title">
@@ -53,8 +52,14 @@
                             <option value="history">history</option>
                         </select>
                     </div>
-                    <button type="button" class="btn btn-outline">search</button>
+                    <div class="search-buttons">
+                        <button type="submit" class="btn btn-primary">search</button>
+                        <button type="reset" class="btn btn-outline">clear filters</button>
+                    </div>
                 </form>
+
+                <p class="result-count" id="result-count" aria-live="polite"></p>
+                <p class="dashboard-message" id="dashboard-message" role="alert" hidden></p>
 
                 <div class="table-wrap">
                     <table class="book-table">
@@ -67,93 +72,27 @@
                                 <th scope="col">category</th>
                                 <th scope="col">description</th>
                                 <th scope="col">availability</th>
+                                <th scope="col">borrowed by</th>
                                 <th scope="col">actions</th>
                             </tr>
                         </thead>
-                        <tbody>
-                            <tr>
-                                <td>#001</td>
-                                <td>Atomic Habits</td>
-                                <td>James Clear</td>
-                                <td>self-help</td>
-                                <td class="book-description">A practical guide to building good habits and breaking bad ones. The book explains how tiny daily changes compound over time and gives simple strategies to make good habits easy and bad habits hard.</td>
-                                <td><span class="status available">available</span></td>
-                                <td class="book-actions">
-                                    <a href="8-add-edit-book.html">edit</a>
-                                    <button type="button" class="delete-action">delete</button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>#002</td>
-                                <td>Clean Code</td>
-                                <td>Robert C. Martin</td>
-                                <td>technology</td>
-                                <td class="book-description">A handbook of good software craftsmanship, with practical advice on writing code that is clean, readable, and easy to maintain.</td>
-                                <td><span class="status borrowed">borrowed</span></td>
-                                <td class="book-actions">
-                                    <a href="8-add-edit-book.html">edit</a>
-                                    <button type="button" class="delete-action">delete</button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>#003</td>
-                                <td>The Alchemist</td>
-                                <td>Paulo Coelho</td>
-                                <td>fiction</td>
-                                <td class="book-description"></td>
-                                <td><span class="status available">available</span></td>
-                                <td class="book-actions">
-                                    <a href="8-add-edit-book.html">edit</a>
-                                    <button type="button" class="delete-action">delete</button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>#004</td>
-                                <td>A Brief History of Time</td>
-                                <td>Stephen Hawking</td>
-                                <td>science</td>
-                                <td class="book-description"></td>
-                                <td><span class="status available">available</span></td>
-                                <td class="book-actions">
-                                    <a href="8-add-edit-book.html">edit</a>
-                                    <button type="button" class="delete-action">delete</button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>#005</td>
-                                <td>Sapiens</td>
-                                <td>Yuval Noah Harari</td>
-                                <td>history</td>
-                                <td class="book-description"></td>
-                                <td><span class="status borrowed">borrowed</span></td>
-                                <td class="book-actions">
-                                    <a href="8-add-edit-book.html">edit</a>
-                                    <button type="button" class="delete-action">delete</button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>#006</td>
-                                <td>1984</td>
-                                <td>George Orwell</td>
-                                <td>fiction</td>
-                                <td class="book-description"></td>
-                                <td><span class="status available">available</span></td>
-                                <td class="book-actions">
-                                    <a href="8-add-edit-book.html">edit</a>
-                                    <button type="button" class="delete-action">delete</button>
-                                </td>
-                            </tr>
-                        </tbody>
+                        <tbody id="book-table-body"></tbody>
                     </table>
                 </div>
 
-                <details class="empty-state-preview">
-                    <summary>view empty state</summary>
-                    <div class="empty-state">
-                        <h3>no books found</h3>
-                        <p>try another title, author, or category.</p>
+                <div class="empty-state" id="empty-state" hidden>
+                    <h3>no books found</h3>
+                    <p>try another title, author, or category.</p>
+                </div>
+
+                <dialog class="confirm-dialog" id="delete-dialog" aria-labelledby="delete-dialog-title">
+                    <h3 id="delete-dialog-title"></h3>
+                    <p>this book will be deleted permanently. this action can't be undone.</p>
+                    <div class="dialog-actions">
+                        <button type="button" class="btn btn-outline" id="cancel-delete">cancel</button>
+                        <button type="button" class="btn btn-danger" id="confirm-delete">delete</button>
                     </div>
-                </details>
+                </dialog>
             </div>
         </section>
     </main>
