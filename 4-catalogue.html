@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,6 +9,7 @@
     <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="assets/css/4-catalogue.css">
+
     <script src="assets/js/storage.js" defer></script>
     <script src="assets/js/auth.js" defer></script>
     <script src="assets/js/validation.js" defer></script>
@@ -17,7 +19,7 @@
 
 <body>
 
-    <!-- Navbar  -->
+    <!-- Navbar -->
     <header class="navbar"></header>
 
     <main data-required-role="user" hidden>
@@ -36,15 +38,25 @@
 
                 <h2 class="section-title">Book Catalogue</h2>
 
-                <form class="search-form">
+                <form class="search-form" id="search-form">
 
                     <div class="search-group">
-                        <label for="search">Search Books</label>
-                        <input
+                        <label for="title">Book Title</label>
+                        <input 
                             type="search"
-                            id="search"
-                            name="search"
-                            placeholder="Search by title or author"
+                            id="title"
+                            name="title"
+                            placeholder="Search by title"
+                        >
+                    </div>
+
+                    <div class="search-group">
+                        <label for="author">Author</label>
+                        <input 
+                            type="search"
+                            id="author"
+                            name="author"
+                            placeholder="Search by author"
                         >
                     </div>
 
@@ -61,138 +73,27 @@
                         </select>
                     </div>
 
-                    <button type="button" class="btn btn-primary">
+                    <button type="submit" class="btn btn-primary">
                         Search
+                    </button>
+
+                    <button type="reset" class="btn btn-outline">
+                        Clear Filters
                     </button>
 
                 </form>
 
-                <!-- Books Grid -->
-                <div class="books-grid">
+                <!-- Results Count -->
+                <p id="result-count" class="result-count" role="status"></p>
 
-                    <!-- Book 1 -->
-                    <article class="book-card">
-                        <div class="book-cover">📗</div>
+                <!-- Dynamic Book Cards -->
+                <div class="books-grid" id="books-grid"></div>
 
-                        <div class="book-info">
-                            <span class="book-category">Self-Help</span>
-
-                            <h3>Atomic Habits</h3>
-
-                            <p class="book-author">James Clear</p>
-
-                            <span class="status available">Available</span>
-
-                            <a href="5-book-details.html" class="btn btn-primary">
-                                View Details
-                            </a>
-                        </div>
-                    </article>
-
-                    <!-- Book 2 -->
-                    <article class="book-card">
-                        <div class="book-cover">📘</div>
-
-                        <div class="book-info">
-                            <span class="book-category">Technology</span>
-
-                            <h3>Clean Code</h3>
-
-                            <p class="book-author">Robert C. Martin</p>
-
-                            <span class="status borrowed">Borrowed</span>
-
-                            <a href="5-book-details.html" class="btn btn-primary">
-                                View Details
-                            </a>
-                        </div>
-                    </article>
-
-                    <!-- Book 3 -->
-                    <article class="book-card">
-                        <div class="book-cover">📕</div>
-
-                        <div class="book-info">
-                            <span class="book-category">Fiction</span>
-
-                            <h3>The Alchemist</h3>
-
-                            <p class="book-author">Paulo Coelho</p>
-
-                            <span class="status available">Available</span>
-
-                            <a href="5-book-details.html" class="btn btn-primary">
-                                View Details
-                            </a>
-                        </div>
-                    </article>
-
-                    <!-- Book 4 -->
-                    <article class="book-card">
-                        <div class="book-cover">📙</div>
-
-                        <div class="book-info">
-                            <span class="book-category">Science</span>
-
-                            <h3>A Brief History of Time</h3>
-
-                            <p class="book-author">Stephen Hawking</p>
-
-                            <span class="status available">Available</span>
-
-                            <a href="5-book-details.html" class="btn btn-primary">
-                                View Details
-                            </a>
-                        </div>
-                    </article>
-
-                    <!-- Book 5 -->
-                    <article class="book-card">
-                        <div class="book-cover">📚</div>
-
-                        <div class="book-info">
-                            <span class="book-category">History</span>
-
-                            <h3>Sapiens</h3>
-
-                            <p class="book-author">Yuval Noah Harari</p>
-
-                            <span class="status borrowed">Borrowed</span>
-
-                            <a href="5-book-details.html" class="btn btn-primary">
-                                View Details
-                            </a>
-                        </div>
-                    </article>
-
-                    <!-- Book 6 -->
-                    <article class="book-card">
-                        <div class="book-cover">📖</div>
-
-                        <div class="book-info">
-                            <span class="book-category">Fiction</span>
-
-                            <h3>1984</h3>
-
-                            <p class="book-author">George Orwell</p>
-
-                            <span class="status available">Available</span>
-
-                            <a href="5-book-details.html" class="btn btn-primary">
-                                View Details
-                            </a>
-                        </div>
-                    </article>
-
-                </div>
-
-                <!-- Empty State Example -->
-                
-                <!-- <div class="empty-state">
+                <!-- Empty State -->
+                <div class="empty-state" id="empty-state" hidden>
                     <h3>No Books Found</h3>
-                    <p>Try searching with a different title, author, or category.</p>
-                </div> -->
-               
+                    <p id="empty-message"></p>
+                </div>
 
             </div>
         </section>
@@ -207,24 +108,23 @@
                 <div class="logo">
                     <a href="index.html">📖 ReadSpace</a>
                 </div>
+
                 <p>A simple online library to search, borrow, and manage books.</p>
             </div>
 
             <div>
                 <h3>Explore</h3>
-                <ul class="footer-links">
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="4-catalogue.html">Catalogue</a></li>
-                    <li><a href="6-my-borrowed-books.html">My borrowed books</a></li>
-                </ul>
-            </div>
 
-            <div>
-                <h3>Account</h3>
                 <ul class="footer-links">
-                    <li><a href="3-login.html">Log in</a></li>
-                    <li><a href="2-signup.html">Sign up</a></li>
-                    <li><a href="7-admin-dashboard.html">Admin dashboard</a></li>
+                    <li>
+                        <a href="index.html">Home</a>
+                    </li>
+                    <li>
+                        <a href="4-catalogue.html">Catalogue</a>
+                    </li>
+                    <li>
+                        <a href="6-my-borrowed-books.html">My borrowed books</a>
+                    </li>
                 </ul>
             </div>
 
