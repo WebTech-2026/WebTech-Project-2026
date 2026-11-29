@@ -68,7 +68,15 @@
                         required>
                 </div>
                 <div>
-                    <input type="hidden" id="role" name="role" value="user">
+                    <!-- <input type="hidden" id="role" name="role" value="user"> -->
+                     <div class="form-group">
+                        <label for="role">Choose Your Role</label>
+                        <select id="role" name="role" required>
+                            <option value="" disabled selected>Select your role</option>
+                            <option value="user">User</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                    </div>
                 </div>
 
                 <button type="submit">Creat Account</button>

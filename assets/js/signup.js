@@ -33,12 +33,14 @@ signupForm.addEventListener('submit', async function (event) {
     const values = getFormValues(signupForm);
     const passwordHash = await hashPassword(values.password);
 
+    const role = document.getElementById('role').value;
+
     // Save new user
     insert('users', {
         username: values.username,
         email: values.email,
         password: passwordHash,
-        role: 'user'
+        role: role
     });
 
     location.href = '3-login.html?registered=1';
