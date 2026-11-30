@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Creat an account to explor and borrow books from our online library">
+    <meta name="description" content="Create an account to explore and borrow books from our online library">
     <title>Sign Up | Online Library</title>
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="assets/css/2-Authentication.css">
@@ -11,12 +11,13 @@
     <script src="assets/js/auth.js" defer></script>
     <script src="assets/js/validation.js" defer></script>
     <script src="assets/js/nav.js" defer></script>
+    <script src="assets/js/password-toggle.js" defer></script>
     <script src="assets/js/signup.js" defer></script>
 </head>
 <body>
     <main data-redirect-if-logged-in>
         <section>
-            <h1 id="signup-heading">Creat Your Account</h1>
+            <h1 id="signup-heading">Create Your Account</h1>
             <p>Join our online library</p>
 
             <form id="signup-form" action="#" method="post">
@@ -45,7 +46,8 @@
                         required>
                 </div>
                 <div>
-                    <label for="password">Password</label>
+                    <label for="password">Password 
+                        <span title="At least 8 characters, with an uppercase letter, a lowercase letter and a digit">ⓘ</span></label>
                     <input
                         type="password"
                         id="password"
@@ -66,7 +68,11 @@
                         placeholder="Confirm your password"
                         autocomplete="new-password"
                         required>
+                        <label class="show-password">
+                    <input type="checkbox" id="show-password"> Show password
+                    </label>
                 </div>
+                    
                 <div>
                     <!-- <input type="hidden" id="role" name="role" value="user"> -->
                      <div class="form-group">
@@ -79,7 +85,7 @@
                     </div>
                 </div>
 
-                <button type="submit">Creat Account</button>
+                <button type="submit">Create Account</button>
             </form>
 
             <p id="form-message"

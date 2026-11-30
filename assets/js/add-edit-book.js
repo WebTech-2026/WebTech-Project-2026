@@ -21,7 +21,7 @@ document.addEventListener("DOMContentLoaded", function () {
   descriptionField.maxLength = 500;
   document.querySelector('label[for="description"]').textContent =
     "Description *";
-  categoryField.add(new Option("Biography", "biography")); // 5th category
+  // categoryField.add(new Option("Biography", "biography")); // 5th category
 
   document.getElementById("available").closest("div").remove();
 
