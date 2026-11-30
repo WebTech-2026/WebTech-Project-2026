@@ -28,6 +28,12 @@ document.addEventListener('DOMContentLoaded', function () {
         return element;
     }
 
+    // Re-check the role at the moment of the action, not only at page load
+    function isAdmin() {
+        const current = getSession();
+        return !!current && current.role === 'admin';
+    }
+
     function isBorrowed(book) {
         return book.status === 'Borrowed';
     }
@@ -111,6 +117,10 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     function requestDelete(id) {
+        if (!isAdmin()) {
+            return;
+        }
+
         hideMessage();
 
         const book = getById('books', id);
@@ -147,7 +157,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const id = pendingId;
         closeDialog();
 
-        if (id === null) {
+        if (id === null || !isAdmin()) {
             return;
         }
 
