@@ -86,8 +86,14 @@
     margin-bottom: 1.5rem;
 }
 
-.alert:target {
+.alert.show {
     display: block;
+}
+
+.alert-error {
+    background-color: #fde2e2;
+    border: 1px solid #f5b5b5;
+    color: #a12b2b;
 }
 
 .alert-success {
@@ -135,4 +141,10 @@
     .borrowed-actions {
         flex-direction: column;
     }
+}
+
+button.btn {
+    font-family: inherit;
+    font-size: 1rem;
+    cursor: pointer;
 }
