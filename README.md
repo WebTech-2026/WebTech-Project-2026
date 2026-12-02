@@ -1,4 +1,3 @@
-
 # 📚 ReadSpace — Online Library Management System
 
 > Discover, search, borrow, and manage books through a simple and user-friendly online library.
@@ -34,16 +33,16 @@ The project uses browser storage as a temporary database until a real database i
 
 ## 🛠️ Technologies Used
 
-| Technology | Purpose |
-|------------|---------|
-| HTML5 | Website structure and forms |
-| CSS3 | Styling and responsive design |
-| JavaScript | Website functionality and dynamic content |
-| Local Storage | Persistent data storage |
-| Session Storage | Login session management |
-| JSON | Data serialization and deserialization |
-| Web Crypto API | Password hashing |
-| Git & GitHub | Version control and team collaboration |
+| Technology      | Purpose                                   |
+| --------------- | ----------------------------------------- |
+| HTML5           | Website structure and forms               |
+| CSS3            | Styling and responsive design             |
+| JavaScript      | Website functionality and dynamic content |
+| Local Storage   | Persistent data storage                   |
+| Session Storage | Login session management                  |
+| JSON            | Data serialization and deserialization    |
+| Web Crypto API  | Password hashing                          |
+| Git & GitHub    | Version control and team collaboration    |
 
 No external frameworks or libraries are used.
 
@@ -83,16 +82,16 @@ No external frameworks or libraries are used.
 
 ## 📄 Website Pages
 
-| No. | Page | File | Access |
-|-----|------|------|--------|
-| 1 | Home | index.html | Everyone |
-| 2 | Sign Up | 2-signup.html | Guest |
-| 3 | Login | 3-login.html | Guest |
-| 4 | Book Catalogue | 4-catalogue.html | User |
-| 5 | Book Details | 5-book-details.html | User |
-| 6 | My Borrowed Books | 6-my-borrowed-books.html | User |
-| 7 | Admin Dashboard | 7-admin-dashboard.html | Admin |
-| 8 | Add/Edit Book | 8-add-edit-book.html | Admin |
+| No. | Page              | File                     | Access   |
+| --- | ----------------- | ------------------------ | -------- |
+| 1   | Home              | index.html               | Everyone |
+| 2   | Sign Up           | 2-signup.html            | Guest    |
+| 3   | Login             | 3-login.html             | Guest    |
+| 4   | Book Catalogue    | 4-catalogue.html         | User     |
+| 5   | Book Details      | 5-book-details.html      | User     |
+| 6   | My Borrowed Books | 6-my-borrowed-books.html | User     |
+| 7   | Admin Dashboard   | 7-admin-dashboard.html   | Admin    |
+| 8   | Add/Edit Book     | 8-add-edit-book.html     | Admin    |
 
 ---
 
@@ -181,11 +180,11 @@ Data is stored as JSON arrays and remains available after refreshing the page or
 
 ### Storage Keys
 
-| Key | Description |
-|-----|-------------|
-| readspace_users | Stores registered user accounts |
+| Key                    | Description                       |
+| ---------------------- | --------------------------------- |
+| readspace_users        | Stores registered user accounts   |
 | readspace_users_nextId | Stores the next available user ID |
-| readspace_books | Stores all library books |
+| readspace_books        | Stores all library books          |
 | readspace_books_nextId | Stores the next available book ID |
 
 ### Storage Prefix
@@ -210,23 +209,23 @@ Storage key:
 readspace_users
 ```
 
-| Field | Type | Description |
-|-------|------|-------------|
-| id | Number | Unique system-generated user ID |
-| username | String | Unique username |
-| email | String | Unique email address |
-| password | String | Hashed password |
-| role | String | user or admin |
+| Field    | Type   | Description                     |
+| -------- | ------ | ------------------------------- |
+| id       | Number | Unique system-generated user ID |
+| username | String | Unique username                 |
+| email    | String | Unique email address            |
+| password | String | Hashed password                 |
+| role     | String | user or admin                   |
 
 Example record:
 
 ```json
 {
-    "id": 1,
-    "username": "example_user",
-    "email": "user@example.com",
-    "password": "<SHA-256 password hash>",
-    "role": "user"
+  "id": 1,
+  "username": "example_user",
+  "email": "user@example.com",
+  "password": "<SHA-256 password hash>",
+  "role": "user"
 }
 ```
 
@@ -240,29 +239,29 @@ Storage key:
 readspace_books
 ```
 
-| Field | Type | Description |
-|-------|------|-------------|
-| id | Number | Unique system-generated book ID |
-| title | String | Book title |
-| author | String | Book author |
-| category | String | Book category |
-| description | String | Book description |
-| status | String | Available or Borrowed |
-| borrowedBy | Number or Null | ID of the current borrower |
-| borrowDate | String or Null | Date of borrowing |
+| Field       | Type           | Description                     |
+| ----------- | -------------- | ------------------------------- |
+| id          | Number         | Unique system-generated book ID |
+| title       | String         | Book title                      |
+| author      | String         | Book author                     |
+| category    | String         | Book category                   |
+| description | String         | Book description                |
+| status      | String         | Available or Borrowed           |
+| borrowedBy  | Number or Null | ID of the current borrower      |
+| borrowDate  | String or Null | Date of borrowing               |
 
 Example record:
 
 ```json
 {
-    "id": 1,
-    "title": "Clean Code",
-    "author": "Robert C. Martin",
-    "category": "technology",
-    "description": "A guide to writing clean and readable code.",
-    "status": "Available",
-    "borrowedBy": null,
-    "borrowDate": null
+  "id": 1,
+  "title": "Clean Code",
+  "author": "Robert C. Martin",
+  "category": "technology",
+  "description": "A guide to writing clean and readable code.",
+  "status": "Available",
+  "borrowedBy": null,
+  "borrowDate": null
 }
 ```
 
@@ -319,16 +318,16 @@ Users and administrators do not manually enter record IDs.
 
 Responsible for data storage and CRUD operations.
 
-| Function | Description |
-|----------|-------------|
-| getAll(table) | Returns all records in a table |
-| getById(table, id) | Finds a record using its ID |
-| insert(table, record) | Inserts a record and generates its ID |
-| update(table, id, changes) | Updates an existing record |
-| remove(table, id) | Deletes a record |
-| find(table, predicate) | Returns records matching a condition |
-| saveAll(table, records) | Saves records in localStorage |
-| takeNextId(table, records) | Generates the next unique ID |
+| Function                   | Description                           |
+| -------------------------- | ------------------------------------- |
+| getAll(table)              | Returns all records in a table        |
+| getById(table, id)         | Finds a record using its ID           |
+| insert(table, record)      | Inserts a record and generates its ID |
+| update(table, id, changes) | Updates an existing record            |
+| remove(table, id)          | Deletes a record                      |
+| find(table, predicate)     | Returns records matching a condition  |
+| saveAll(table, records)    | Saves records in localStorage         |
+| takeNextId(table, records) | Generates the next unique ID          |
 
 Missing or corrupted JSON data is handled by returning an empty array.
 
@@ -338,16 +337,16 @@ Missing or corrupted JSON data is handled by returning an empty array.
 
 Responsible for authentication, sessions, and access control.
 
-| Function | Description |
-|----------|-------------|
-| setSession(user) | Creates a login session |
-| getSession() | Retrieves the current session |
-| clearSession() | Removes the current session |
-| requireLogin() | Restricts access to logged-in users |
-| requireRole(role) | Restricts access to a specific role |
-| guardPage(role) | Checks permissions and protects pages |
-| redirectIfLoggedIn() | Redirects authenticated users from authentication pages |
-| hashPassword(password) | Generates a SHA-256 password hash |
+| Function               | Description                                             |
+| ---------------------- | ------------------------------------------------------- |
+| setSession(user)       | Creates a login session                                 |
+| getSession()           | Retrieves the current session                           |
+| clearSession()         | Removes the current session                             |
+| requireLogin()         | Restricts access to logged-in users                     |
+| requireRole(role)      | Restricts access to a specific role                     |
+| guardPage(role)        | Checks permissions and protects pages                   |
+| redirectIfLoggedIn()   | Redirects authenticated users from authentication pages |
+| hashPassword(password) | Generates a SHA-256 password hash                       |
 
 Protected page content remains hidden until the access guard passes.
 
@@ -357,20 +356,20 @@ Protected page content remains hidden until the access guard passes.
 
 Provides reusable form validation and search utilities.
 
-| Function | Description |
-|----------|-------------|
-| addRule() | Registers a custom validation rule |
-| checkField() | Validates a field |
-| initValidation() | Registers validation event listeners |
-| validateForm() | Validates the complete form |
-| addPasswordMatchRule() | Checks password confirmation |
-| addUniqueRule() | Checks stored records for duplicate values |
-| initSignupValidation() | Initializes registration validation |
-| getFormValues() | Retrieves and trims form values |
-| showMessage() | Displays feedback messages |
-| clearMessage() | Removes feedback messages |
-| normalizeText() | Trims text and converts it to lowercase |
-| matchesSearch() | Performs case-insensitive partial matching |
+| Function               | Description                                |
+| ---------------------- | ------------------------------------------ |
+| addRule()              | Registers a custom validation rule         |
+| checkField()           | Validates a field                          |
+| initValidation()       | Registers validation event listeners       |
+| validateForm()         | Validates the complete form                |
+| addPasswordMatchRule() | Checks password confirmation               |
+| addUniqueRule()        | Checks stored records for duplicate values |
+| initSignupValidation() | Initializes registration validation        |
+| getFormValues()        | Retrieves and trims form values            |
+| showMessage()          | Displays feedback messages                 |
+| clearMessage()         | Removes feedback messages                  |
+| normalizeText()        | Trims text and converts it to lowercase    |
+| matchesSearch()        | Performs case-insensitive partial matching |
 
 ---
 
@@ -431,9 +430,9 @@ After successful registration, the user is redirected to the login page.
 5. Valid credentials create a session.
 6. The user is redirected according to their stored role.
 
-| Role | Destination |
-|------|-------------|
-| user | Book Catalogue |
+| Role  | Destination     |
+| ----- | --------------- |
+| user  | Book Catalogue  |
 | admin | Admin Dashboard |
 
 ### Session Storage
@@ -448,9 +447,9 @@ Example:
 
 ```json
 {
-    "id": 1,
-    "username": "example_user",
-    "role": "user"
+  "id": 1,
+  "username": "example_user",
+  "role": "user"
 }
 ```
 
@@ -481,15 +480,15 @@ Custom validation uses setCustomValidity().
 
 #### HTML5 Validation
 
-| Field | Validation |
-|-------|------------|
-| Username | Required, 3–20 characters |
-| Username Format | Letters, digits and underscores only |
-| Email | Required, valid email format |
-| Password | Required, minimum 8 characters |
-| Password Format | At least one uppercase letter, lowercase letter and digit |
-| Confirm Password | Required |
-| Role | Required, User or Administrator |
+| Field            | Validation                                                |
+| ---------------- | --------------------------------------------------------- |
+| Username         | Required, 3–20 characters                                 |
+| Username Format  | Letters, digits and underscores only                      |
+| Email            | Required, valid email format                              |
+| Password         | Required, minimum 8 characters                            |
+| Password Format  | At least one uppercase letter, lowercase letter and digit |
+| Confirm Password | Required                                                  |
+| Role             | Required, User or Administrator                           |
 
 #### JavaScript Validation
 
@@ -504,10 +503,10 @@ Custom validation uses setCustomValidity().
 
 #### HTML5 Validation
 
-| Field | Validation |
-|-------|------------|
-| Username | Required |
-| Password | Required |
+| Field    | Validation |
+| -------- | ---------- |
+| Username | Required   |
+| Password | Required   |
 
 #### JavaScript Validation
 
@@ -525,12 +524,12 @@ Invalid username or password
 
 #### HTML5 Validation
 
-| Field | Validation |
-|-------|------------|
-| Title | Required, 2–100 characters |
-| Author | Required, letters, spaces, dots and hyphens only |
-| Category | Required selection |
-| Description | Required, 20–500 characters |
+| Field       | Validation                                       |
+| ----------- | ------------------------------------------------ |
+| Title       | Required, 2–100 characters                       |
+| Author      | Required, letters, spaces, dots and hyphens only |
+| Category    | Required selection                               |
+| Description | Required, 20–500 characters                      |
 
 #### JavaScript Validation
 
@@ -564,13 +563,13 @@ Invalid username or password
 
 The intended shared category list contains:
 
-| Category | Stored Value |
-|----------|--------------|
-| Fiction | fiction |
-| Science | science |
-| Technology | technology |
-| History | history |
-| Self-Help | self-help |
+| Category   | Stored Value |
+| ---------- | ------------ |
+| Fiction    | fiction      |
+| Science    | science      |
+| Technology | technology   |
+| History    | history      |
+| Self-Help  | self-help    |
 
 Category values must remain consistent between the catalogue and administrator forms.
 
@@ -628,12 +627,12 @@ Stored text is inserted using textContent instead of innerHTML.
 
 ### Main Catalogue Functions
 
-| Function | Description |
-|----------|-------------|
-| createElement() | Creates an HTML element |
-| createBookCard() | Generates an individual book card |
-| renderBooks() | Displays books and updates the result count |
-| searchBooks() | Retrieves matching books using search criteria |
+| Function         | Description                                    |
+| ---------------- | ---------------------------------------------- |
+| createElement()  | Creates an HTML element                        |
+| createBookCard() | Generates an individual book card              |
+| renderBooks()    | Displays books and updates the result count    |
+| searchBooks()    | Retrieves matching books using search criteria |
 
 ### Details Navigation
 
@@ -890,15 +889,15 @@ No additional database installation or external libraries are required for Phase
 
 ### Authentication
 
-- [ ] Register a regular user.
-- [ ] Register an administrator.
-- [ ] Reject duplicate usernames.
-- [ ] Reject duplicate email addresses.
-- [ ] Reject mismatched passwords.
-- [ ] Reject invalid login credentials.
-- [ ] Redirect users according to their roles.
-- [ ] Preserve sessions after refreshing.
-- [ ] Clear sessions after logout.
+- [x] Register a regular user.
+- [x] Register an administrator.
+- [x] Reject duplicate usernames.
+- [x] Reject duplicate email addresses.
+- [x] Reject mismatched passwords.
+- [x] Reject invalid login credentials.
+- [x] Redirect users according to their roles.
+- [x] Preserve sessions after refreshing.
+- [x] Clear sessions after logout.
 
 ### Catalogue
 
@@ -918,51 +917,51 @@ No additional database installation or external libraries are required for Phase
 
 ### Borrowing
 
-- [ ] Borrow an available book.
-- [ ] Prevent borrowing an unavailable book.
-- [ ] Display only the current user's borrowed books.
-- [ ] Return a borrowed book.
-- [ ] Prevent unauthorized returns.
-- [ ] Update availability after borrowing or returning.
+- [x] Borrow an available book.
+- [x] Prevent borrowing an unavailable book.
+- [x] Display only the current user's borrowed books.
+- [x] Return a borrowed book.
+- [x] Prevent unauthorized returns.
+- [x] Update availability after borrowing or returning.
 
 ### Administrator
 
-- [ ] Add a new book.
-- [ ] Edit an existing book.
-- [ ] Preserve book IDs after editing.
-- [ ] Cancel a deletion.
-- [ ] Confirm a deletion.
-- [ ] Prevent deletion of borrowed books.
-- [ ] Prevent unauthorized administrator operations.
+- [x] Add a new book.
+- [x] Edit an existing book.
+- [x] Preserve book IDs after editing.
+- [x] Cancel a deletion.
+- [x] Confirm a deletion.
+- [x] Prevent deletion of borrowed books.
+- [x] Prevent unauthorized administrator operations.
 
 ### Storage and Integration
 
-- [ ] Preserve records after refreshing.
-- [ ] Preserve records after restarting the browser.
-- [ ] Prevent ID reuse after deletion.
-- [ ] Handle missing records.
-- [ ] Handle corrupted stored JSON.
-- [ ] Start with an empty catalogue on a fresh browser.
-- [ ] Verify all pages after team integration.
+- [x] Preserve records after refreshing.
+- [x] Preserve records after restarting the browser.
+- [x] Prevent ID reuse after deletion.
+- [x] Handle missing records.
+- [x] Handle corrupted stored JSON.
+- [x] Start with an empty catalogue on a fresh browser.
+- [x] Verify all pages after team integration.
 
 ---
 
 ## 🚧 Development Status
 
-| Component | Status |
-|-----------|--------|
-| HTML and CSS — Phase 1 | Completed |
-| Shared Storage Layer | Implemented |
+| Component              | Status      |
+| ---------------------- | ----------- |
+| HTML and CSS — Phase 1 | Completed   |
+| Shared Storage Layer   | Implemented |
 | Authentication Helpers | Implemented |
-| Shared Navigation | Implemented |
-| Shared Validation | Implemented |
-| Book Catalogue | Implemented and tested |
-| Sign-Up Role Selection | Requires verification and correction |
-| Book Details | Pending final verification |
-| My Borrowed Books | Pending final verification |
-| Admin Dashboard | Pending final verification |
-| Add/Edit Book | Pending final verification |
-| Final Integration | Pending |
+| Shared Navigation      | Implemented |
+| Shared Validation      | Implemented |
+| Book Catalogue         | Implemented |
+| Sign-Up Role Selection | Implemented |
+| Book Details           | Implemented |
+| My Borrowed Books      | Implemented |
+| Admin Dashboard        | Implemented |
+| Add/Edit Book          | Implemented |
+| Final Integration      | Completed   |
 
 The testing checklist and development status should be updated after the final team integration.
 
