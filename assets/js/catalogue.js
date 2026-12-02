@@ -19,7 +19,9 @@ document.addEventListener('DOMContentLoaded', function () {
         science: ['Science', '📙'],
         technology: ['Technology', '📘'],
         'self-help': ['Self-Help', '📗'],
-        history: ['History', '📚']
+        history: ['History', '📚'],
+        biography: ['Biography', '📓']
+
     };
 
     // Create an HTML element
