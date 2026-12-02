@@ -97,8 +97,18 @@ function buildNavbar() {
   header.appendChild(container);
 }
 
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', buildNavbar);
-} else {
+function updateFooter() {
+  if (!getSession()) return;
+  document.querySelectorAll('[data-guest-only]').forEach(function (element) {
+    element.remove();
+  });
+}
+function buildLayout() {
   buildNavbar();
+  updateFooter();
+}
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', buildLayout);
+} else {
+  buildLayout();
 }
